@@ -19,7 +19,10 @@ from typing import Literal
 
 from fastapi import FastAPI, Request
 from pydantic import BaseModel, Field
+import transformers
 from transformers import pipeline
+
+transformers.logging.set_verbosity_error()
 
 
 @asynccontextmanager
@@ -29,7 +32,7 @@ async def lifespan(fastapi_app: FastAPI):
         "text-generation",
         model="Qwen/Qwen2.5-0.5B-Instruct",
         device="cpu",
-        torch_dtype="float32",
+        dtype="float32",
     )
     fastapi_app.state.ner_pipe = pipeline(
         "token-classification",
