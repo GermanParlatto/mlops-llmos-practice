@@ -16,7 +16,7 @@ env/
 # MLflow runtime artifacts
 mlruns/
 mlflow.db
-artifacts/*.png
+
 
 # Data (keep structure, ignore large files if needed)
 # data/  ← uncomment if you don't want to track raw data
